@@ -100,11 +100,15 @@ assert.deepEqual(imageMarkupErrors('<img src="/asset.png" alt="" width="10" heig
 assert.deepEqual(landmarkErrors('<a class="skip-link" href="#main">Skip</a><header class="site-header"></header><nav aria-label="Main"></nav><main id="main"><h1>Title</h1></main><footer class="site-footer"></footer>'), []);
 assert.ok(prohibitedPublicClaimErrors("<p>AppExchange certified</p>").length > 0);
 
-const issue32Fixture = (content) => `<main>${content}</main><footer>${issue32Contract.partnerFooter} Email: ${issue32Contract.visibleEmail}</footer>`;
+const issue32Fixture = (content) => `<main>${content}</main><footer>${issue32Contract.homepageDisclaimer} Email: ${issue32Contract.visibleEmail}</footer>`;
 const homepageFixture = await readFile(path.join(root, "index.html"), "utf8");
 const overviewFixture = await readFile(path.join(root, "security-observatory/index.html"), "utf8");
 
 assert.deepEqual(issue32PositioningErrors(homepageFixture, "index.html"), [], "homepage must satisfy the minimalist positioning contract");
+assert.ok(homepageFixture.includes(issue32Contract.homepageDisclaimer), "homepage must use the approved independent-development disclaimer");
+assert.ok(!homepageFixture.includes(issue32Contract.partnerFooter), "homepage must not retain the longer Partner Program disclaimer");
+assert.ok(overviewFixture.includes(issue32Contract.homepageDisclaimer), "all pages must use the approved independent-development disclaimer");
+assert.ok(!overviewFixture.includes(issue32Contract.partnerFooter), "other pages must not retain the longer Partner Program disclaimer");
 
 for (const [change, expected] of [
   [homepageFixture.replace("</main>", "<p>Security Center copy.</p></main>"), "not part of the approved homepage"],
