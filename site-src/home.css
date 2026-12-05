@@ -12,6 +12,7 @@
 .home-page h1 { max-width: 13ch; font-size: clamp(2.8rem, 5.2vw, 4.65rem); line-height: 1.02; letter-spacing: -.045em; }
 .home-page .lead { max-width: 39rem; margin-top: 1.25rem; font-size: clamp(1.04rem, 1.45vw, 1.2rem); line-height: 1.65; }
 .home-page .hero .actions { margin-top: 1.7rem; gap: .7rem; }
+.home-page .home-free-label { display: inline-flex; min-height: 44px; align-items: center; padding: .45rem .85rem; border: 1px solid #4c765f; border-radius: 999px; background: #142a24; color: #d5f3df; font-size: .9rem; font-weight: 700; white-space: nowrap; }
 .home-page .button { min-height: 48px; padding: .72rem 1.05rem; border-radius: 8px; }
 .home-page .button-primary { background: #b5362b; }
 .home-page .button-primary:hover { background: #cf493d; }

@@ -7,8 +7,8 @@ export const attributedProductName = "Fortmilo Security Observatory";
 
 export const issue32Contract = Object.freeze({
   homepageTitle: "Fortmilo Security Observatory | Salesforce visibility",
-  homepageDescription: "Fortmilo Security Observatory reviews applications, OAuth grants, credentials and endpoints with access to your Salesforce org and keeps evidence behind every finding. Free GitHub source distribution with documented Salesforce deployment is planned; no installable release is available yet.",
-  homepageSchemaDescription: "Fortmilo Security Observatory keeps traceable evidence for applications, OAuth grants, credentials and endpoints that can reach a Salesforce org. Free GitHub source distribution is planned; no installable release is available yet.",
+  homepageDescription: "Fortmilo Security Observatory reviews applications, OAuth grants, credentials and endpoints with access to your Salesforce org and keeps evidence behind every finding. Free to use. Open-source release planned. Installation not yet available.",
+  homepageSchemaDescription: "Fortmilo Security Observatory keeps traceable evidence for applications, OAuth grants, credentials and endpoints that can reach a Salesforce org. Free to use. Open-source release planned. Installation not yet available.",
   homepageHeadline: "See what can reach your Salesforce org.",
   homepageSupport: "Fortmilo Security Observatory reviews the applications, OAuth grants, credentials and endpoints with access to your org \u2014 and keeps the evidence behind every finding.",
   homepageEyebrow: "Free \u00b7 Salesforce native",
@@ -19,6 +19,7 @@ export const issue32Contract = Object.freeze({
   homepageScreenshotCaption: "Security Observatory \u2014 illustrative scan evidence.",
   homepageHistoricalNote: "Historical evidence, not a live or current scan.",
   homepageExploreCta: "Explore the product \u2192",
+  homepageFreeLabel: "Free to use",
   homepageHowItWorksCta: "How it works \u2192",
   applicationGovernance: "Supported observed applications and integrations can become durable governed records that remain useful across rescans.",
   trustStrip: "No tokens · No session IDs · No secrets · No certificate bodies · No raw IPs",
@@ -28,6 +29,7 @@ export const issue32Contract = Object.freeze({
   overviewDescription: "Explore the four review areas, current distribution status and evidence boundaries of Fortmilo Security Observatory for Salesforce.",
   externalConnectionsDescription: "Review governed applications, OAuth access, Named Credentials, External Credentials, Remote Site Settings, CSP Trusted Sites and public Salesforce surfaces.",
   distributionStatus: "Free GitHub source distribution with documented Salesforce deployment is planned. The public source repository and deployment instructions are not yet ready, and no installable release is available.",
+  homepageAvailabilityStatus: "Open-source release planned. Installation not yet available.",
   retiredFutureDirection: "Paid extensions for continuous monitoring, longer evidence history and estate-wide governance are under consideration for a later release.",
   packageLicenceBoundary: "Package Licence capacity evidence is available for managed packages that expose a Salesforce PackageLicense record. This is not a complete installed-package inventory.",
   partnerFooter: "FORTMILO participates in the Salesforce Partner Program. Partner status does not imply Salesforce endorsement, AppExchange listing or completion of Salesforce Security Review. Fortmilo Security Observatory is independently developed and is not endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.",
@@ -343,12 +345,13 @@ export function issue32PositioningErrors(html, route) {
       issue32Contract.homepageScreenshotCaption,
       issue32Contract.homepageHistoricalNote,
       issue32Contract.homepageExploreCta,
+      issue32Contract.homepageFreeLabel,
       issue32Contract.homepageHowItWorksCta
     ];
     for (const copy of requiredHomepageCopy) {
       if (!surface.includes(copy)) errors.push("homepage missing approved copy: " + copy);
     }
-    if (!surface.includes(issue32Contract.distributionStatus)) errors.push("homepage availability statement is missing");
+    if (!surface.includes(issue32Contract.homepageAvailabilityStatus)) errors.push("homepage availability statement is missing");
     if ([...html.matchAll(/<section\b/giu)].length !== 4) errors.push("homepage must contain exactly four main content blocks");
     if (/<h2\b/iu.test(html)) errors.push("homepage must not contain H2 headings");
     requiredOccurrence(errors, surface, issue32Contract.homepageSchemaDescription, 1, "homepage schema description");
