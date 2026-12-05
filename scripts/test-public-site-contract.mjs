@@ -104,11 +104,11 @@ const issue32Fixture = (content) => `<main>${content}</main><footer>${issue32Con
 const homepageFixture = await readFile(path.join(root, "index.html"), "utf8");
 const overviewFixture = await readFile(path.join(root, "security-observatory/index.html"), "utf8");
 
-assert.deepEqual(issue32PositioningErrors(homepageFixture, "index.html"), [], "approved exact homepage Security Center paragraph must pass");
+assert.deepEqual(issue32PositioningErrors(homepageFixture, "index.html"), [], "homepage must satisfy the minimalist positioning contract");
 
 for (const [change, expected] of [
-  [homepageFixture.replace("</main>", "<p>Security Center also provides another capability.</p></main>"), "approved neutral homepage section"],
-  [homepageFixture.replace(issue32Contract.securityCenterParagraph, "Salesforce Security Center provides inadequate security management for Salesforce orgs."), "approved Security Center paragraph"],
+  [homepageFixture.replace("</main>", "<p>Security Center copy.</p></main>"), "not part of the approved homepage"],
+
   [homepageFixture.replace("</main>", "<p>Salesforce Security Center pricing</p></main>"), "Salesforce pricing"],
   [homepageFixture.replace("</main>", "<p>Security Center Essentials feature comparison</p></main>"), "named Security Center product comparison"],
   [homepageFixture.replace("</main>", "<p>Compare capabilities in a tier comparison.</p></main>"), "Compare capabilities"],
@@ -148,9 +148,9 @@ for (const relationshipClaim of [
 }
 
 assert.ok(
-  issue32PositioningErrors(homepageFixture.replace(issue32Contract.trustStrip, ""), "index.html")
-    .some((value) => value.includes("homepage trust strip")),
-  "removing the Home trust strip must fail"
+  issue32PositioningErrors(homepageFixture.replace(issue32Contract.homepageTrustStatement, ""), "index.html")
+    .some((value) => value.includes("homepage missing approved copy")),
+  "removing the Home trust statement must fail"
 );
 assert.deepEqual(issue32PositioningErrors(overviewFixture, "security-observatory/index.html"), [], "Overview trust strip must pass");
 assert.ok(!overviewFixture.includes(issue32Contract.retiredFutureDirection), "Overview must omit the retired paid-extension sentence");

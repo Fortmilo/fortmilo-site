@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fortmilo Security Observatory | Salesforce security evidence | FORTMILO</title>
-  <meta name="description" content="Review Salesforce security exposure with traceable evidence across identity, permissions, licences and integrations. Free GitHub source distribution with documented Salesforce deployment is planned; public release is not yet available.">
+  <title>Fortmilo Security Observatory | Salesforce visibility</title>
+  <meta name="description" content="Fortmilo Security Observatory reviews the applications, OAuth grants, credentials and endpoints that can reach your Salesforce org, with traceable evidence behind every finding. Free GitHub source distribution with documented Salesforce deployment is planned; no installable release is available yet.">
   
   <link rel="canonical" href="https://fortmilo.co.uk/">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -17,8 +17,8 @@
   <meta name="msapplication-TileColor" content="#07101d">
   <meta name="msapplication-TileImage" content="/mstile-150x150.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Fortmilo Security Observatory | Salesforce security evidence | FORTMILO">
-  <meta property="og:description" content="Review Salesforce security exposure with traceable evidence across identity, permissions, licences and integrations. Free GitHub source distribution with documented Salesforce deployment is planned; public release is not yet available.">
+  <meta property="og:title" content="Fortmilo Security Observatory | Salesforce visibility">
+  <meta property="og:description" content="Fortmilo Security Observatory reviews the applications, OAuth grants, credentials and endpoints that can reach your Salesforce org, with traceable evidence behind every finding. Free GitHub source distribution with documented Salesforce deployment is planned; no installable release is available yet.">
   <meta property="og:url" content="https://fortmilo.co.uk/">
   <meta property="og:site_name" content="FORTMILO">
   <meta property="og:image" content="https://fortmilo.co.uk/assets/fortmilo-security-observatory-og-20260731.jpg">
@@ -51,23 +51,53 @@
   </script>
   <meta property="og:locale" content="en_GB">
   <link rel="stylesheet" href="/assets/site.d7321898991b.css">
-  <link rel="stylesheet" data-page-style="home" href="/assets/home.1921ac8af6b2.css">
+  <link rel="stylesheet" data-page-style="home" href="/assets/home.c9d5bd34f23a.css">
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="FORTMILO home"><img src="/assets/fortmilo-shield-512.png" alt="" width="512" height="512"><span>FORTMILO</span></a><nav class="corporate-nav" aria-label="Corporate navigation"><a aria-current="page" href="/">Home</a><a href="/security-observatory/">Fortmilo Security Observatory</a><a href="/architecture-security.html">Architecture & Security</a><a href="/documents/">Documents</a></nav></div></header>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="FORTMILO home"><img src="/assets/fortmilo-shield-512.png" alt="" width="512" height="512"><span>FORTMILO</span></a><nav class="corporate-nav" aria-label="Corporate navigation"><a href="/security-observatory/">Product</a><a href="/architecture-security.html">Architecture</a><a href="/documents/">Docs</a></nav></div></header>
     <main id="main">
-    <section class="hero"><div class="container home-hero-content"><div class="home-hero-intro"><div class="hero-copy"><p class="eyebrow">Fortmilo Security Observatory</p><h1>See Salesforce security exposure with evidence you can trace.</h1><p class="lead">Fortmilo Security Observatory reviews supported Salesforce security evidence and links findings to clear ownership, context and review.</p><p class="availability-warning"><strong>Free GitHub source distribution with documented Salesforce deployment is planned. The public source repository and deployment instructions are not yet ready, and no installable release is available.</strong></p><ul class="hero-chips" aria-label="Product boundaries"><li>Sandbox validation</li><li>Read-only and advisory</li><li>Single-org review</li><li>Evidence retained in Salesforce</li></ul><div class="actions"><a class="button button-primary" href="/security-observatory/">Explore the product overview</a><a class="button button-secondary" href="/security-observatory/evidence.html">Evidence &amp; Coverage</a></div></div><figure class="product-screenshot home-hero-screenshot" role="region" aria-label="Scrollable Security Observatory dashboard screenshot" tabindex="0"><img src="/assets/security-observatory-overview.webp" alt="Fortmilo Security Observatory overview screen showing a completed scan, evidence status, OAuth usage and supporting security evidence." width="1600" height="766"><figcaption>Genuine Fortmilo Security Observatory product screenshot. <a href="/assets/security-observatory-overview.webp">Open the full-size screenshot</a>.</figcaption></figure></div></div></section>
+    <section class="hero">
+      <div class="container home-hero-content">
+        <div class="home-hero-intro">
+          <div class="hero-copy">
+            <p class="eyebrow">Free · Salesforce native</p>
+            <h1>See what can reach your Salesforce org.</h1>
+            <p class="lead">Fortmilo Security Observatory reviews the applications, OAuth grants, credentials and endpoints with access to your org — and keeps the evidence behind every finding.</p>
+            <div class="actions">
+              <a class="button button-primary" href="/security-observatory/">Explore the product →</a>
+              <a class="button button-secondary" href="/architecture-security.html">How it works →</a>
+            </div>
+          </div>
+          <figure class="home-product-visual" aria-labelledby="home-product-caption">
+            <img src="/assets/security-observatory-credentials-endpoints.png" alt="Credentials &amp; Endpoints scan evidence: Named Credentials 1, External Credentials 1, Remote Site Settings No data available." width="490" height="200">
+            <figcaption id="home-product-caption"><em>Security Observatory — illustrative scan evidence.</em> <span>Historical evidence, not a live or current scan.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-    <section class="section differentiators"><div class="container"><div class="section-heading"><p class="section-label">What it does</p><h2>A focused Salesforce security review</h2><p>Supported evidence stays tied to its source, status and limits.</p></div><div class="card-grid"><article class="card"><h3>Read-only Salesforce security assessment</h3><p>The assessment reviews supported setup and access evidence without changing the assessed configuration or performing remediation. Scan and review records are retained inside the subscriber Salesforce org.</p></article><article class="card"><h3>Explainable findings with sanitised evidence</h3><p>Findings retain source context and a clear evidence state. Sensitive values are excluded from retained evidence; unavailable or incomplete results remain explicit rather than appearing as zero.</p></article><article class="card"><h3>Identity, permissions, licences and integrations</h3><p>Review supported user and access signals, selected powerful permissions, bounded licence evidence, OAuth context, credentials, endpoints and public Salesforce surfaces. Coverage is limited to the sources and records the scan can assess.</p></article></div></div></section>
+    <section class="home-benefits" aria-label="Product principles">
+      <div class="container">
+        <ul class="benefit-pills">
+          <li><strong>Read-only</strong><span>Never changes the configuration it reviews.</span></li>
+          <li><strong>Explainable</strong><span>Findings trace back to their source evidence.</span></li>
+          <li><strong>No scores</strong><span>No grades, percentages or pass/fail.</span></li>
+        </ul>
+      </div>
+    </section>
 
-    <section class="trust-strip" aria-labelledby="home-trust-title"><div class="container trust-strip-inner"><div><h2 id="home-trust-title">Evidence boundary</h2><p class="trust-line">No tokens · No session IDs · No secrets · No certificate bodies · No raw IPs</p><p>This describes the product's retained and displayed evidence boundary. CSV exports use allow-listed fields; downloaded files sit outside Salesforce, and formula-trigger handling has not been verified across every export path.</p></div><a href="/architecture-security.html">Review Architecture &amp; Security →</a></div></section>
+    <section class="home-trust" aria-label="Data boundaries">
+      <div class="container">
+        <p>No tokens. No session IDs. No secrets. No certificate bodies. No raw IPs.</p>
+      </div>
+    </section>
 
-    <section class="section section-alt security-center"><div class="container split"><div class="section-heading"><p class="section-label">Complementary role</p><h2>Alongside Salesforce Security Center</h2></div><div class="prose"><p>Salesforce Security Center provides native security posture monitoring and security management for Salesforce orgs. Security Observatory is built around a different job: recording the applications, integrations and access that can reach your org, giving them accountable review context and keeping the evidence behind each entry. It is designed to complement Salesforce's native security capabilities, not replace them.</p></div></div></section>
-
-    <section class="section"><div class="container split"><div class="section-heading"><p class="section-label">Application governance</p><h2>Keep ownership and review context with the evidence</h2></div><div class="prose"><p><strong>Supported observed applications and integrations can become durable governed records that remain useful across rescans.</strong></p><p>Where supported, records connect source provenance and associated findings with human-entered ownership, purpose and review details. Fields are completed through review rather than assumed from a scan.</p></div></div></section>
-
-    <section class="section section-alt"><div class="container technical-resource"><p class="section-label">Technical detail</p><h2>Review the architecture and coverage boundaries</h2><p>See how evidence collection stays in the subscriber org, how the Tooling API is used for selected metadata reads, and what each evidence status does and does not establish.</p><div class="actions"><a class="button button-primary" href="/architecture-security.html">Architecture &amp; Security</a><a class="button button-secondary" href="/security-observatory/evidence.html">Evidence &amp; Coverage</a></div></div></section>
+    <section class="home-availability" aria-label="Availability">
+      <div class="container">
+        <p>Free GitHub source distribution with documented Salesforce deployment is planned. The public source repository and deployment instructions are not yet ready, and no installable release is available.</p>
+      </div>
+    </section>
   </main>
   <footer class="site-footer"><div class="container footer-grid"><div><p><strong>Luca Pacini, trading as Fortmilo.</strong></p><p>Harpenden, Hertfordshire, United Kingdom.</p><p>Email: <a href="mailto:info@fortmilo.co.uk">info@fortmilo.co.uk</a></p><p>FORTMILO participates in the Salesforce Partner Program. Partner status does not imply Salesforce endorsement, AppExchange listing or completion of Salesforce Security Review. Fortmilo Security Observatory is independently developed and is not endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.</p></div><div><div class="footer-links"><a href="/contact.html">Contact</a><a href="/acknowledgements.html">Acknowledgements</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/documents/">Technical whitepaper</a><a href="/.well-known/security.txt">Security</a></div><p>© 2026 Luca Pacini. All rights reserved.</p></div></div></footer>
 </body>
