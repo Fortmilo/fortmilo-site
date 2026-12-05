@@ -37,7 +37,7 @@ const mobileStyles = mobileStylesStart < 0 ? "" : sharedStyles.slice(mobileStyle
 for (const [styles, marker, label] of [
   [sharedStyles, ".hero-grid > * { min-width: 0; }", "direct hero-grid children must be shrinkable"],
   [tabletStyles, ".hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; padding-block: 3rem; }", "narrow hero-grid must use a zero-minimum track"],
-  [mobileStyles, "h1 {\n    max-width: 100%;\n    font-size: clamp(2rem, 10vw, 3.4rem);\n    overflow-wrap: anywhere;\n  }", "narrow H1 typography must safely wrap long headings"]
+  [mobileStyles, "h1 {\n    max-width: 16ch;\n    font-size: clamp(2rem, 10vw, 3.4rem);\n    overflow-wrap: anywhere;\n  }", "narrow H1 typography must safely wrap long headings"]
 ]) {
   if (!styles.includes(marker)) errors.push(`site-src/styles.css: ${label}`);
 }
@@ -136,12 +136,8 @@ for (const route of routes) {
   for (const message of imageMarkupErrors(html)) errors.push(`${route.output}: ${message}`);
   for (const message of navigationStateErrors(html, route)) errors.push(`${route.output}: ${message}`);
   if (route.productActive) {
-    const productNavOrder = [
+const productNavOrder = [
       "/security-observatory/",
-      "/security-observatory/findings.html",
-      "/security-observatory/external-connections.html",
-      "/security-observatory/identity-access.html",
-      "/security-observatory/entitlements-assets.html",
       "/security-observatory/evidence.html"
     ];
     const productNavigation = /<nav\b[^>]*class=["'][^"']*\bproduct-nav\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/iu.exec(html)?.[0] || "";
@@ -185,9 +181,11 @@ for (const asset of documentAssets) {
 }
 
 const home = await readFile(path.join(root, "index.html"), "utf8");
-if (!home.includes("Request access when available")) errors.push("index.html: missing access request CTA");
+ for (const value of ["Fortmilo Security Observatory", "sandbox validation", "free GitHub source", "no installable release is available"]) {
+  if (!home.toLowerCase().includes(value.toLowerCase())) errors.push(`index.html: missing distribution message ${value}`);
+}
 const overview = await readFile(path.join(root, "security-observatory/index.html"), "utf8");
-for (const value of ["Five focused review areas", "Request access when available"]) {
+for (const value of ["Four areas of review", "Free GitHub source", "no installable release is available"]) {
   if (!overview.includes(value)) errors.push(`security-observatory/index.html: missing ${value}`);
 }
 const evidence = await readFile(path.join(root, "security-observatory/evidence.html"), "utf8");
@@ -219,12 +217,18 @@ const completenessRules = [
   "Not captured: product intentionally does not capture that detail",
   "Incomplete: separate licence-assignment capture status for bounded or truncated capture"
 ];
-const findings = await readFile(path.join(root, "security-observatory/findings.html"), "utf8");
 for (const value of completenessRules) {
   if (!evidence.includes(value)) errors.push(`security-observatory/evidence.html: missing completeness boundary ${value}`);
 }
-for (const value of ["Prioritise", "Inspect safe detail", "Record advisory review", "Finding anatomy", "Evidence Terminology Contract"]) {
-  if (!findings.includes(value)) errors.push(`security-observatory/findings.html: missing streamlined finding content ${value}`);
+for (const [route, anchor] of [
+  ["findings.html", "findings"],
+  ["external-connections.html", "connections"],
+  ["identity-access.html", "identity-access"],
+  ["entitlements-assets.html", "entitlements-assets"]
+]) {
+  const compatibility = await readFile(path.join(root, "security-observatory", route), "utf8");
+  if (!compatibility.includes("This guide is now part of the product overview.")) errors.push(`security-observatory/${route}: missing compatibility notice`);
+  if (!compatibility.includes(`href="/security-observatory/#${anchor}"`)) errors.push(`security-observatory/${route}: missing overview anchor`);
 }
 const terminologyContract = await readFile(path.join(root, "EVIDENCE_TERMINOLOGY_CONTRACT.md"), "utf8");
 for (const message of evidenceTerminologyErrors(terminologyContract)) errors.push(`EVIDENCE_TERMINOLOGY_CONTRACT.md: ${message}`);
@@ -254,7 +258,7 @@ const documents = await readFile(path.join(root, "documents/index.html"), "utf8"
 if (documents.includes("Independent engineering research")) errors.push("documents/index.html: independent engineering research wording remains");
 for (const value of [
   "Engineering methodology",
-  "Fortmilo engineering-methodology publications",
+  "FORTMILO engineering-methodology publications",
   "Security Observatory is used as a bounded case study; no AI product capability is claimed for Security Observatory.",
   `<strong>Publication date</strong><span>${formatPublicationDate(publicationDates.methodologyPaper)}</span>`,
   'href="/documents/orchestrating-ai-for-secure-software-delivery.pdf">Read the accessible methodology paper</a>'
@@ -269,7 +273,7 @@ if (!documents.includes('href="/documents/security-observatory-reference-archite
 }
 for (const value of [
   "<strong>Author</strong><span>Luca Pacini</span>",
-  "<strong>Publisher</strong><span>Fortmilo</span>",
+  "<strong>Publisher</strong><span>FORTMILO</span>",
   `<strong>Last updated</strong><span>${formatPublicationDate(publicationDates.evidencePaper)}</span>`,
   'href="/documents/evidence-semantics-and-scanner-orchestration.pdf">Read the technical whitepaper</a>'
 ]) {
@@ -457,7 +461,7 @@ const accessibleReferenceText = descMatch ? xmlText(descMatch[1]) : "";
 if (!descMatch) errors.push("reference architecture: accessible description is missing");
 
 const materialReferenceClaims = [
-  "No automated evidence transmission to Fortmilo or third-party services.",
+  "No automated evidence transmission to FORTMILO or third-party services.",
   "No security remediation or write-back to assessed Salesforce configuration.",
   "Server-side collection and retention occur in the subscriber Salesforce organisation.",
   "LWC JavaScript prepares the allow-listed CSV in the authenticated browser session.",
@@ -480,7 +484,7 @@ const materialReferenceClaims = [
   "Coverage varies by release.",
   "Salesforce package architecture; delivery and validated coverage remain release-specific.",
   "Any remediation decision and action remains with the owner.",
-  "Fortmilo operates no hosted evidence service or automated telemetry ingestion.",
+  "FORTMILO operates no hosted evidence service or automated telemetry ingestion.",
   "Reference architecture only; managed 2GP installation proof and public availability are not asserted."
 ];
 for (const claim of materialReferenceClaims) {

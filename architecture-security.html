@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Architecture &amp; Security | Fortmilo</title>
+  <title>Architecture &amp; Security | Fortmilo Security Observatory | FORTMILO</title>
   <meta name="description" content="Salesforce-native architecture, subscriber-owned authentication, sanitised evidence and explicit failure handling for Security Observatory.">
   <link rel="canonical" href="https://fortmilo.co.uk/architecture-security.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -16,25 +16,25 @@
   <meta name="msapplication-TileColor" content="#07101d">
   <meta name="msapplication-TileImage" content="/mstile-150x150.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Architecture &amp; Security | Fortmilo">
+  <meta property="og:title" content="Architecture &amp; Security | Fortmilo Security Observatory | FORTMILO">
   <meta property="og:description" content="Salesforce-native architecture, subscriber-owned authentication, sanitised evidence and explicit failure handling for Security Observatory.">
   <meta property="og:url" content="https://fortmilo.co.uk/architecture-security.html">
-  <meta property="og:site_name" content="Fortmilo">
+  <meta property="og:site_name" content="FORTMILO">
   <meta property="og:image" content="https://fortmilo.co.uk/assets/fortmilo-security-observatory-og-20260731.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fortmilo — Security Observatory">
+  <meta property="og:image:alt" content="FORTMILO — Fortmilo Security Observatory">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://fortmilo.co.uk/assets/fortmilo-security-observatory-og-20260731.jpg">
-  <meta name="twitter:image:alt" content="Fortmilo — Security Observatory">
+  <meta name="twitter:image:alt" content="FORTMILO — Fortmilo Security Observatory">
   <meta property="og:locale" content="en_GB">
-  <link rel="stylesheet" href="/assets/site.82c56ab29903.css">
+  <link rel="stylesheet" href="/assets/site.d7321898991b.css">
 </head>
 <body class="architecture-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="Fortmilo home"><img src="/assets/fortmilo-shield-512.png" alt="" width="512" height="512"><span>Fortmilo</span></a><nav class="corporate-nav" aria-label="Corporate navigation"><a href="/">Home</a><a href="/security-observatory/">Security Observatory</a><a aria-current="page" href="/architecture-security.html">Architecture & Security</a><a href="/documents/">Documents</a></nav></div></header>
-  <main id="main" data-public-copy-revision="2026-09-21">
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="FORTMILO home"><img src="/assets/fortmilo-shield-512.png" alt="" width="512" height="512"><span>FORTMILO</span></a><nav class="corporate-nav" aria-label="Corporate navigation"><a href="/">Home</a><a href="/security-observatory/">Fortmilo Security Observatory</a><a aria-current="page" href="/architecture-security.html">Architecture & Security</a><a href="/documents/">Documents</a></nav></div></header>
+  <main id="main" data-public-copy-revision="2026-12-05">
     <section class="page-hero"><div class="container hero-grid"><div><p class="eyebrow">Architecture &amp; Security</p><h1>Salesforce-native, bounded and explainable.</h1><p class="lead">Security Observatory separates experience, orchestration, collection, evidence and governance so each documented trust boundary stays visible.</p></div><aside class="evidence-panel"><p>Architecture principles</p><ul class="fact-list"><li><strong>Separated runtime boundaries</strong><span>Collection and retention occur inside the subscriber Salesforce organisation. The LWC prepares the allow-listed CSV in the authenticated browser session; downloading it creates a file outside Salesforce.</span></li><li><strong>Read-only assessment</strong><span>No security remediation or write-back to assessed Salesforce configuration.</span></li><li><strong>Least privilege</strong><span>Subscriber-owned authentication; running-user sharing, CRUD and field-level-security behaviour must be validated against the target release build, environment and user personas before being claimed.</span></li><li><strong>Truthful limitations</strong><span>Source availability, completeness, Coverage, rendered evidence state and licence-assignment capture status remain separate. Unavailable evidence remains visible and explained.</span></li></ul></aside></div></section>
 
     <section class="section"><div class="container"><div class="section-heading"><p class="section-label">Diagram 1</p><h2>Runtime architecture</h2></div><div class="diagram-block"><div class="diagram-card" role="region" aria-label="Scrollable runtime architecture diagram" tabindex="0"><p class="diagram-subtitle">Server-side collection and retention, browser-side CSV preparation and local download</p>
@@ -129,7 +129,7 @@
         <path d="M1033 632 V650 H650 V454 H618" fill="none" stroke="#ffb36b" stroke-width="2.5" marker-end="url(#arrow-tooling)"/><text x="1000" y="478" fill="#afbdd0" font-size="10" text-anchor="middle">metadata rows return to scanner</text>
         <path d="M1120 408 H1138 V134 H1112" fill="none" stroke="#79c8dc" stroke-width="2.5" marker-end="url(#arrow-tooling-muted)"/><text x="1148" y="184" fill="#afbdd0" font-size="10" text-anchor="end">serves review</text>
       </svg>
-    </div><p class="diagram-legend"><strong>ArchiMate key:</strong> Labels identify element types; arrows show the named relationships. The dashed outline marks the subscriber organisation boundary. Tooling API provides selected metadata query paths alongside standard SOQL. <a href="https://developer.salesforce.com/docs/atlas.en-us.api_tooling.meta/api_tooling/intro_tasks.htm" target="_blank" rel="noopener noreferrer">Salesforce: When to Use Tooling API</a>.</p><div class="diagram-callouts"><div class="diagram-callout"><strong>Why Tooling API?</strong><span>Selected setup and configuration evidence is exposed through metadata-oriented Tooling API objects. This is the query surface used by those scanners.</span></div><div class="diagram-callout"><strong>Why two paths?</strong><span>Standard SOQL reads directly queryable records; selected metadata scanners use Tooling API.</span></div><div class="diagram-callout"><strong>What crosses the boundary?</strong><span>Automatic scanning sends no evidence to Fortmilo. Sanitised review evidence remains in the subscriber org. Failed Tooling setup cannot become a confirmed zero.</span></div></div></div></div></section>
+    </div><p class="diagram-legend"><strong>ArchiMate key:</strong> Labels identify element types; arrows show the named relationships. The dashed outline marks the subscriber organisation boundary. Tooling API provides selected metadata query paths alongside standard SOQL. <a href="https://developer.salesforce.com/docs/atlas.en-us.api_tooling.meta/api_tooling/intro_tasks.htm" target="_blank" rel="noopener noreferrer">Salesforce: When to Use Tooling API</a>.</p><div class="diagram-callouts"><div class="diagram-callout"><strong>Why Tooling API?</strong><span>Selected setup and configuration evidence is exposed through metadata-oriented Tooling API objects. This is the query surface used by those scanners.</span></div><div class="diagram-callout"><strong>Why two paths?</strong><span>Standard SOQL reads directly queryable records; selected metadata scanners use Tooling API.</span></div><div class="diagram-callout"><strong>What crosses the boundary?</strong><span>Automatic scanning sends no evidence to FORTMILO. Sanitised review evidence remains in the subscriber org. Failed Tooling setup cannot become a confirmed zero.</span></div></div></div></div></section>
 
     <section class="section section-alt"><div class="container"><div class="section-heading"><p class="section-label">Diagram 4</p><h2>Evidence lifecycle and sanitisation</h2></div><div class="diagram-block"><div class="diagram-card" role="region" aria-label="Scrollable evidence lifecycle diagram" tabindex="0"><p class="diagram-subtitle">Prohibited sensitive categories are removed before retained review evidence</p>
       <svg class="arch-svg" viewBox="0 0 1160 370" role="img" aria-labelledby="evidence-title evidence-desc">
@@ -181,6 +181,6 @@
     <section class="section"><div class="container"><article class="card technical-resource"><p class="section-label">Technical whitepaper</p><h2>Evidence Semantics and Scanner Orchestration</h2><p>The explanation of the evidence semantics, consistent scanner plan and bounded licence-assignment retention model behind Security Observatory.</p><div class="actions"><a class="button button-primary" href="/documents/evidence-semantics-and-scanner-orchestration.pdf">Read the technical whitepaper</a></div></article></div></section>
 
   </main>
-  <footer class="site-footer"><div class="container footer-grid"><div><p><strong>Luca Pacini, trading as Fortmilo.</strong></p><p>Harpenden, Hertfordshire, United Kingdom.</p><p>Email: <a href="mailto:info@fortmilo.co.uk">info@fortmilo.co.uk</a></p><p>Fortmilo participates in the Salesforce Partner Program. Partner status does not imply Salesforce endorsement, AppExchange listing or completion of Salesforce Security Review. Security Observatory is independently developed and is not endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.</p></div><div><div class="footer-links"><a href="/contact.html">Contact</a><a href="/acknowledgements.html">Acknowledgements</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/documents/">Technical whitepaper</a><a href="/.well-known/security.txt">Security</a></div><p>© 2026 Luca Pacini. All rights reserved.</p></div></div></footer>
+  <footer class="site-footer"><div class="container footer-grid"><div><p><strong>Luca Pacini, trading as Fortmilo.</strong></p><p>Harpenden, Hertfordshire, United Kingdom.</p><p>Email: <a href="mailto:info@fortmilo.co.uk">info@fortmilo.co.uk</a></p><p>FORTMILO participates in the Salesforce Partner Program. Partner status does not imply Salesforce endorsement, AppExchange listing or completion of Salesforce Security Review. Fortmilo Security Observatory is independently developed and is not endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.</p></div><div><div class="footer-links"><a href="/contact.html">Contact</a><a href="/acknowledgements.html">Acknowledgements</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/documents/">Technical whitepaper</a><a href="/.well-known/security.txt">Security</a></div><p>© 2026 Luca Pacini. All rights reserved.</p></div></div></footer>
 </body>
 </html>
