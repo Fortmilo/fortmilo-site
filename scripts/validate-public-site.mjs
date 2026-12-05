@@ -181,7 +181,7 @@ for (const asset of documentAssets) {
 }
 
 const home = await readFile(path.join(root, "index.html"), "utf8");
- for (const value of ["Fortmilo Security Observatory", "free GitHub source", "no installable release is available"]) {
+for (const value of ["Fortmilo Security Observatory", "Free to use", "Open-source release planned", "Installation not yet available"]) {
   if (!home.toLowerCase().includes(value.toLowerCase())) errors.push(`index.html: missing distribution message ${value}`);
 }
 const overview = await readFile(path.join(root, "security-observatory/index.html"), "utf8");
