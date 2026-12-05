@@ -7,10 +7,10 @@ export const attributedProductName = "Fortmilo Security Observatory";
 
 export const issue32Contract = Object.freeze({
   homepageTitle: "Fortmilo Security Observatory | Salesforce visibility",
-  homepageDescription: "Fortmilo Security Observatory reviews applications, OAuth grants, credentials and endpoints with access to your Salesforce org and keeps evidence behind every finding. Free to use. Open-source release planned. Installation not yet available.",
-  homepageSchemaDescription: "Fortmilo Security Observatory keeps traceable evidence for applications, OAuth grants, credentials and endpoints that can reach a Salesforce org. Free to use. Open-source release planned. Installation not yet available.",
-  homepageHeadline: "See what can reach your Salesforce org.",
-  homepageSupport: "Fortmilo Security Observatory reviews the applications, OAuth grants, credentials and endpoints with access to your org \u2014 and keeps the evidence behind every finding.",
+  homepageDescription: "Recent Salesforce data theft campaigns abused connected apps and compromised OAuth tokens. Fortmilo Security Observatory shows which apps, grants and credentials can reach your org.",
+  homepageSchemaDescription: "Fortmilo Security Observatory helps teams review connected apps, OAuth grants and credentials that can reach a Salesforce org.",
+  homepageHeadline: "It wasn't hacked. It was authorised.",
+  homepageSupport: "Recent Salesforce data theft campaigns abused connected apps and compromised OAuth tokens. Fortmilo Security Observatory shows which apps, grants and credentials can reach your org \u2014 before someone else uses them.",
   homepageEyebrow: "Free \u00b7 Salesforce native",
   homepageReadOnly: "Read-only Never changes the configuration it reviews.",
   homepageExplainable: "Explainable Findings trace back to their source evidence.",
