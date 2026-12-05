@@ -1,11 +1,4 @@
 const corporateItems = [
-  ["home", "Home", "/"],
-  ["observatory", "Fortmilo Security Observatory", "/security-observatory/"],
-  ["architecture", "Architecture & Security", "/architecture-security.html"],
-  ["documents", "Documents", "/documents/"]
-];
-
-const homepageItems = [
   ["observatory", "Product", "/security-observatory/"],
   ["architecture", "Architecture", "/architecture-security.html"],
   ["documents", "Docs", "/documents/"]
@@ -48,10 +41,8 @@ function nav(items, active, className, label) {
   return `<nav class="${className}" aria-label="${label}">${items.map(([key, text, href]) => `<a${key === active ? ' aria-current="page"' : ''} href="${href}">${text}</a>`).join("")}</nav>`;
 }
 
-export function header({ output, corporateActive, productActive }) {
-  const items = output === "index.html" ? homepageItems : corporateItems;
-  const active = output === "index.html" ? undefined : corporateActive;
-  return `<header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="FORTMILO home"><img src="/assets/fortmilo-shield-512.png" alt="" width="512" height="512"><span>FORTMILO</span></a>${nav(items, active, "corporate-nav", "Corporate navigation")}</div>${productActive ? `<div class="product-nav-wrap">${nav(productItems, productActive, "product-nav container", "Security Observatory sections")}</div>` : ""}</header>`;
+export function header({ corporateActive, productActive }) {
+  return `<header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="FORTMILO home"><img src="/assets/fortmilo-shield-512.png" alt="" width="512" height="512"><span>FORTMILO</span></a>${nav(corporateItems, corporateActive, "corporate-nav", "Corporate navigation")}</div>${productActive ? `<div class="product-nav-wrap">${nav(productItems, productActive, "product-nav container", "Security Observatory sections")}</div>` : ""}</header>`;
 }
 
 export function footer() {
