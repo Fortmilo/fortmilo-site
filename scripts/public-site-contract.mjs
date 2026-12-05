@@ -32,6 +32,7 @@ export const issue32Contract = Object.freeze({
   homepageAvailabilityStatus: "Open-source release planned. Installation not yet available.",
   retiredFutureDirection: "Paid extensions for continuous monitoring, longer evidence history and estate-wide governance are under consideration for a later release.",
   packageLicenceBoundary: "Package Licence capacity evidence is available for managed packages that expose a Salesforce PackageLicense record. This is not a complete installed-package inventory.",
+  homepageDisclaimer: "Security Observatory is independently developed and not affiliated with or endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.",
   partnerFooter: "FORTMILO participates in the Salesforce Partner Program. Partner status does not imply Salesforce endorsement, AppExchange listing or completion of Salesforce Security Review. Fortmilo Security Observatory is independently developed and is not endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.",
   visibleEmail: "info@fortmilo.co.uk"
 });
@@ -267,7 +268,7 @@ export function issue32PositioningErrors(html, route) {
     errors.push("exact trust strip is allowed only on Home and the Security Observatory Overview");
   }
 
-  requiredOccurrence(errors, surface, issue32Contract.partnerFooter, 1, "qualified Partner Program footer");
+  requiredOccurrence(errors, surface, issue32Contract.homepageDisclaimer, 1, "independent-development disclaimer");
   if (!surface.includes(issue32Contract.visibleEmail)) errors.push("visible info@fortmilo.co.uk fallback is missing");
 
   const privateIdentifierPatterns = [
