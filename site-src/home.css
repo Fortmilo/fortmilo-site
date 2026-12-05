@@ -12,7 +12,7 @@
 .home-page h1 { max-width: 13ch; font-size: clamp(2.8rem, 5.2vw, 4.65rem); line-height: 1.02; letter-spacing: -.045em; }
 .home-page .lead { max-width: 39rem; margin-top: 1.25rem; font-size: clamp(1.04rem, 1.45vw, 1.2rem); line-height: 1.65; }
 .home-page .hero .actions { margin-top: 1.7rem; gap: .7rem; }
-.home-page .home-free-label { display: inline-flex; min-height: 44px; align-items: center; padding: .45rem .85rem; border: 1px solid #4c765f; border-radius: 999px; background: #142a24; color: #d5f3df; font-size: .9rem; font-weight: 700; white-space: nowrap; }
+.home-page .home-free-label { margin: .75rem 0 0; color: #fff; font-size: 1rem; font-weight: 750; line-height: 1.4; }
 .home-page .button { min-height: 48px; padding: .72rem 1.05rem; border-radius: 8px; }
 .home-page .button-primary { background: #b5362b; }
 .home-page .button-primary:hover { background: #cf493d; }
@@ -24,8 +24,9 @@
 .home-page .home-product-visual figcaption span { color: #617086; }
 .home-page .home-benefits { padding-block: 1.2rem; border-bottom: 1px solid var(--border); background: #0c1828; }
 .home-page .benefit-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
-.home-page .benefit-pills li { display: flex; min-width: 0; min-height: 58px; align-items: center; gap: .55rem; padding: .65rem 1rem; border: 1px solid #31445e; border-radius: 999px; background: #111f33; color: var(--muted); font-size: .88rem; line-height: 1.4; }
-.home-page .benefit-pills strong { flex: 0 0 auto; color: #fff; font-size: .9rem; }
+.home-page .benefit-pills li { display: flex; min-width: 0; min-height: 84px; flex-direction: column; align-items: flex-start; gap: .15rem; padding: .8rem 1rem; border: 1px solid #31445e; border-radius: 999px; background: #111f33; color: var(--muted); font-size: .88rem; line-height: 1.4; }
+.home-page .benefit-pills strong { flex: 0 0 auto; color: #fff; font-size: .9rem; white-space: nowrap; }
+.home-page .benefit-pills li span { min-width: 0; overflow-wrap: normal; word-break: normal; }
 .home-page .home-trust { padding-block: 1.25rem; border-bottom: 1px solid var(--border); }
 .home-page .home-trust p { margin: 0; color: #fff; font-size: clamp(.98rem, 1.8vw, 1.15rem); font-weight: 750; letter-spacing: .005em; text-align: center; }
 .home-page .home-availability { padding-block: 1.1rem; background: #091523; }
@@ -68,7 +69,7 @@
   .home-page .home-product-visual { border-radius: 9px; }
   .home-page .home-product-visual figcaption { padding: .6rem .65rem; font-size: .7rem; }
   .home-page .home-benefits { padding-block: .9rem; }
-  .home-page .benefit-pills li { min-height: 52px; padding: .55rem .9rem; font-size: .84rem; }
+  .home-page .benefit-pills li { min-height: 76px; padding: .6rem .9rem; font-size: .84rem; }
   .home-page .home-trust { padding-block: 1.1rem; }
   .home-page .home-trust p { line-height: 1.5; }
   .home-page .footer-grid { gap: 1rem; }
