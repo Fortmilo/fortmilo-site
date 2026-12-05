@@ -1,8 +1,7 @@
 const corporateItems = [
-  ["home", "Home", "/"],
-  ["observatory", "Fortmilo Security Observatory", "/security-observatory/"],
-  ["architecture", "Architecture & Security", "/architecture-security.html"],
-  ["documents", "Documents", "/documents/"]
+  ["observatory", "Product", "/security-observatory/"],
+  ["architecture", "Architecture", "/architecture-security.html"],
+  ["documents", "Docs", "/documents/"]
 ];
 
 const productItems = [

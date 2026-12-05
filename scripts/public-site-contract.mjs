@@ -6,11 +6,20 @@ export const prohibitedFormalNames = [
 export const attributedProductName = "Fortmilo Security Observatory";
 
 export const issue32Contract = Object.freeze({
-  homepageTitle: "Fortmilo Security Observatory | Salesforce security evidence | FORTMILO",
-  homepageDescription: "Review Salesforce security exposure with traceable evidence across identity, permissions, licences and integrations. Free GitHub source distribution with documented Salesforce deployment is planned; public release is not yet available.",
-  homepageSchemaDescription: "FORTMILO develops Fortmilo Security Observatory to review supported Salesforce security evidence in the subscriber org.",
-  homepageHeadline: "See Salesforce security exposure with evidence you can trace.",
-  homepageSupport: "Fortmilo Security Observatory reviews supported Salesforce security evidence and links findings to clear ownership, context and review.",
+  homepageTitle: "Fortmilo Security Observatory | Salesforce visibility",
+  homepageDescription: "Fortmilo Security Observatory reviews applications, OAuth grants, credentials and endpoints with access to your Salesforce org and keeps evidence behind every finding. Free GitHub source distribution with documented Salesforce deployment is planned; no installable release is available yet.",
+  homepageSchemaDescription: "Fortmilo Security Observatory keeps traceable evidence for applications, OAuth grants, credentials and endpoints that can reach a Salesforce org. Free GitHub source distribution is planned; no installable release is available yet.",
+  homepageHeadline: "See what can reach your Salesforce org.",
+  homepageSupport: "Fortmilo Security Observatory reviews the applications, OAuth grants, credentials and endpoints with access to your org \u2014 and keeps the evidence behind every finding.",
+  homepageEyebrow: "Free \u00b7 Salesforce native",
+  homepageReadOnly: "Read-only Never changes the configuration it reviews.",
+  homepageExplainable: "Explainable Findings trace back to their source evidence.",
+  homepageNoScores: "No scores No grades, percentages or pass/fail.",
+  homepageTrustStatement: "No tokens. No session IDs. No secrets. No certificate bodies. No raw IPs.",
+  homepageScreenshotCaption: "Security Observatory \u2014 illustrative scan evidence.",
+  homepageHistoricalNote: "Historical evidence, not a live or current scan.",
+  homepageExploreCta: "Explore the product \u2192",
+  homepageHowItWorksCta: "How it works \u2192",
   applicationGovernance: "Supported observed applications and integrations can become durable governed records that remain useful across rescans.",
   trustStrip: "No tokens · No session IDs · No secrets · No certificate bodies · No raw IPs",
   securityCenterHeading: "Alongside Salesforce Security Center",
@@ -316,48 +325,39 @@ export function issue32PositioningErrors(html, route) {
     errors.push("unapproved Salesforce product-relationship claim");
   }
 
-  if (route === "index.html") {
-    requiredOccurrence(errors, surface, issue32Contract.securityCenterHeading, 1, "approved Security Center heading");
-    requiredOccurrence(errors, surface, issue32Contract.securityCenterParagraph, 1, "approved Security Center paragraph");
-    const withoutApprovedSecurityCenterUse = surface
-      .replace(issue32Contract.securityCenterHeading, "")
-      .replace(issue32Contract.securityCenterParagraph, "");
-    if (/Security Center/iu.test(withoutApprovedSecurityCenterUse)) {
-      errors.push("Security Center may appear only in the approved neutral homepage section");
-    }
-  } else if (/Security Center/iu.test(surface)) {
-    errors.push("Security Center may appear only on the homepage");
+  if (/Security Center/iu.test(surface)) {
+    errors.push(route === "index.html"
+      ? "Security Center copy is not part of the approved homepage"
+      : "Security Center may appear only on the homepage");
   }
 
   if (route === "index.html") {
-    requiredOccurrence(errors, surface, issue32Contract.homepageHeadline, 1, "approved homepage headline");
-    requiredOccurrence(errors, surface, issue32Contract.homepageSupport, 1, "approved homepage support copy");
-    requiredOccurrence(errors, surface, issue32Contract.trustStrip, 1, "homepage trust strip");
-    requiredOccurrence(errors, surface, issue32Contract.distributionStatus, 1, "accurate distribution status");
-    for (const heading of [
-      "Read-only Salesforce security assessment",
-      "Explainable findings with sanitised evidence",
-      "Identity, permissions, licences and integrations"
-    ]) {
-      if (!surface.includes(heading)) errors.push(`homepage missing ${heading} differentiator`);
+    const requiredHomepageCopy = [
+      issue32Contract.homepageEyebrow,
+      issue32Contract.homepageHeadline,
+      issue32Contract.homepageSupport,
+      issue32Contract.homepageReadOnly,
+      issue32Contract.homepageExplainable,
+      issue32Contract.homepageNoScores,
+      issue32Contract.homepageTrustStatement,
+      issue32Contract.homepageScreenshotCaption,
+      issue32Contract.homepageHistoricalNote,
+      issue32Contract.homepageExploreCta,
+      issue32Contract.homepageHowItWorksCta
+    ];
+    for (const copy of requiredHomepageCopy) {
+      if (!surface.includes(copy)) errors.push("homepage missing approved copy: " + copy);
     }
+    if (!surface.includes(issue32Contract.distributionStatus)) errors.push("homepage availability statement is missing");
+    if ([...html.matchAll(/<section\b/giu)].length !== 4) errors.push("homepage must contain exactly four main content blocks");
+    if (/<h2\b/iu.test(html)) errors.push("homepage must not contain H2 headings");
     requiredOccurrence(errors, surface, issue32Contract.homepageSchemaDescription, 1, "homepage schema description");
-    if (!html.includes('src="/assets/security-observatory-overview.webp"')) errors.push("homepage must use the genuine Observatory dashboard screenshot in the hero");
-    if (!html.includes('href="/architecture-security.html"') || !html.includes('href="/security-observatory/evidence.html"')) errors.push("homepage must link directly to Architecture & Security and Evidence & Coverage");
-    const main = /<main\b[^>]*>([\s\S]*?)<\/main>/iu.exec(html)?.[1] || "";
-    const visibleWords = main
-      .replace(/<script\b[\s\S]*?<\/script>/giu, " ")
-      .replace(/<style\b[\s\S]*?<\/style>/giu, " ")
-      .replace(/<[^>]+>/gu, " ")
-      .replace(/&(?:amp|nbsp|ndash|mdash|ldquo|rdquo|rsquo|lsquo|#\d+|#x[\da-f]+);/giu, " ")
-      .trim()
-      .split(/\s+/u)
-      .filter(Boolean).length;
-    if (visibleWords < 300 || visibleWords > 450) errors.push(`homepage main content must contain 300–450 words, found ${visibleWords}`);
+    if (!html.includes('src="/assets/security-observatory-credentials-endpoints.png"')) errors.push("homepage must use the Credentials & Endpoints evidence crop");
+    if (!html.includes('href="/security-observatory/"') || !html.includes('href="/architecture-security.html"')) errors.push("homepage CTA destination is missing");
     const title = /<title>(.*?)<\/title>/iu.exec(html)?.[1] || "";
     if (title !== issue32Contract.homepageTitle) errors.push("homepage title metadata does not match the approved positioning");
     for (const key of ["description", "og:description"]) {
-      if (metadataContent(html, key) !== issue32Contract.homepageDescription) errors.push(`homepage ${key} metadata does not match visible positioning`);
+      if (metadataContent(html, key) !== issue32Contract.homepageDescription) errors.push("homepage " + key + " metadata does not match visible positioning");
     }
   }
 

@@ -1,0 +1,74 @@
+.home-page .site-header { background: #07101d; }
+.home-page .header-inner { min-height: 68px; gap: 1rem; }
+.home-page .brand { min-height: 44px; font-size: 1.05rem; letter-spacing: .08em; }
+.home-page .brand img { width: 38px; max-height: 38px; }
+.home-page .corporate-nav { gap: .15rem; }
+.home-page .corporate-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .62rem; }
+.home-page .hero { min-height: 0; background: #091523; }
+.home-page .home-hero-content { padding-block: clamp(2.8rem, 6vw, 5rem); }
+.home-page .home-hero-intro { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(2rem, 4.5vw, 4.25rem); }
+.home-page .hero-copy { max-width: 610px; }
+.home-page .eyebrow { margin-bottom: 1rem; font-size: .86rem; letter-spacing: .04em; text-transform: none; }
+.home-page h1 { max-width: 13ch; font-size: clamp(2.8rem, 5.2vw, 4.65rem); line-height: 1.02; letter-spacing: -.045em; }
+.home-page .lead { max-width: 39rem; margin-top: 1.25rem; font-size: clamp(1.04rem, 1.45vw, 1.2rem); line-height: 1.65; }
+.home-page .hero .actions { margin-top: 1.7rem; gap: .7rem; }
+.home-page .button { min-height: 48px; padding: .72rem 1.05rem; border-radius: 8px; }
+.home-page .button-primary { background: #b5362b; }
+.home-page .button-primary:hover { background: #cf493d; }
+.home-page .button-secondary { border-color: #42546d; background: #111f33; }
+.home-page .home-product-visual { min-width: 0; width: 100%; margin: 0; overflow: hidden; border: 1px solid #d6dce5; border-radius: 12px; background: #fff; box-shadow: 0 18px 42px rgba(0, 0, 0, .22); }
+.home-page .home-product-visual img { width: 100%; height: auto; }
+.home-page .home-product-visual figcaption { display: flex; flex-wrap: wrap; gap: .18rem .4rem; padding: .7rem .85rem; border-top: 1px solid #d7dde6; color: #405067; font-size: .76rem; line-height: 1.45; }
+.home-page .home-product-visual figcaption em { font-style: italic; }
+.home-page .home-product-visual figcaption span { color: #617086; }
+.home-page .home-benefits { padding-block: 1.2rem; border-bottom: 1px solid var(--border); background: #0c1828; }
+.home-page .benefit-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.home-page .benefit-pills li { display: flex; min-width: 0; min-height: 58px; align-items: center; gap: .55rem; padding: .65rem 1rem; border: 1px solid #31445e; border-radius: 999px; background: #111f33; color: var(--muted); font-size: .88rem; line-height: 1.4; }
+.home-page .benefit-pills strong { flex: 0 0 auto; color: #fff; font-size: .9rem; }
+.home-page .home-trust { padding-block: 1.25rem; border-bottom: 1px solid var(--border); }
+.home-page .home-trust p { margin: 0; color: #fff; font-size: clamp(.98rem, 1.8vw, 1.15rem); font-weight: 750; letter-spacing: .005em; text-align: center; }
+.home-page .home-availability { padding-block: 1.1rem; background: #091523; }
+.home-page .home-availability p { margin: 0; color: var(--muted); font-size: .94rem; text-align: center; }
+.home-page .site-footer a { display: inline-flex; min-height: 44px; align-items: center; }
+.home-page .footer-links { gap: .2rem .65rem; }
+
+@media (min-width: 1024px) {
+  .home-page .home-hero-intro { grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr); }
+}
+
+@media (max-width: 1023px) {
+  .home-page .home-hero-intro { grid-template-columns: 1fr; gap: 1.8rem; }
+  .home-page .hero-copy { max-width: 48rem; }
+  .home-page .home-product-visual { width: min(100%, 620px); justify-self: center; }
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
+  .home-page .header-inner { align-items: center; flex-direction: row; flex-wrap: wrap; }
+  .home-page .corporate-nav { justify-content: flex-end; }
+}
+
+@media (max-width: 767px) {
+  .home-page .benefit-pills { grid-template-columns: 1fr; gap: .55rem; }
+  .home-page .benefit-pills li { justify-content: flex-start; }
+}
+
+@media (max-width: 620px) {
+  .home-page .header-inner { align-items: center; flex-direction: row; flex-wrap: wrap; gap: .15rem .55rem; padding-block: .5rem; }
+  .home-page .brand { gap: .38rem; font-size: .98rem; }
+  .home-page .brand img { width: 34px; max-height: 34px; }
+  .home-page .corporate-nav { display: flex; flex: 1 1 auto; width: auto; justify-content: flex-end; gap: 0; }
+  .home-page .corporate-nav a { min-width: 0; padding: .45rem .25rem; font-size: .72rem; text-align: center; white-space: nowrap; }
+  .home-page .home-hero-content { padding-block: 2.5rem 2.1rem; }
+  .home-page h1 { max-width: 100%; font-size: clamp(2.35rem, 10vw, 3.25rem); line-height: 1.02; }
+  .home-page .lead { margin-top: 1rem; font-size: 1rem; }
+  .home-page .hero .actions { flex-direction: column; margin-top: 1.25rem; }
+  .home-page .hero .button { width: 100%; }
+  .home-page .home-hero-intro { gap: 1.45rem; }
+  .home-page .home-product-visual { border-radius: 9px; }
+  .home-page .home-product-visual figcaption { padding: .6rem .65rem; font-size: .7rem; }
+  .home-page .home-benefits { padding-block: .9rem; }
+  .home-page .benefit-pills li { min-height: 52px; padding: .55rem .9rem; font-size: .84rem; }
+  .home-page .home-trust { padding-block: 1.1rem; }
+  .home-page .home-trust p { line-height: 1.5; }
+  .home-page .footer-grid { gap: 1rem; }
+}

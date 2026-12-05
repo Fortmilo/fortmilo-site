@@ -2,7 +2,7 @@ import { publicationDates } from "./publication-metadata.mjs";
 
 // Canonical authority for public routes, sitemap entries and stable document URLs.
 export const routes = [
-  { output: "index.html", canonical: "https://fortmilo.co.uk/", lastmod: publicationDates.site, corporateActive: "home" },
+  { output: "index.html", canonical: "https://fortmilo.co.uk/", lastmod: publicationDates.site },
   { output: "security-observatory/index.html", canonical: "https://fortmilo.co.uk/security-observatory/", lastmod: publicationDates.site, corporateActive: "observatory", productActive: "overview" },
   { output: "security-observatory/findings.html", canonical: "https://fortmilo.co.uk/security-observatory/findings.html", lastmod: publicationDates.site, corporateActive: "observatory", noindex: true },
   { output: "security-observatory/external-connections.html", canonical: "https://fortmilo.co.uk/security-observatory/external-connections.html", lastmod: publicationDates.site, corporateActive: "observatory", noindex: true },
