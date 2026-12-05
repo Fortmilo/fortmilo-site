@@ -20,7 +20,7 @@ const homeCssHash = createHash("sha256").update(homeStyles).digest("hex").slice(
 const homeCssFile = `assets/home.${homeCssHash}.css`;
 await writeFile(path.join(root, homeCssFile), homeStyles);
 
-function replaceHeadAssetMetadata(html, output) {
+function replaceHeadAssetMetadata(html, output, noindex = false) {
   const sharedLines = [
     [/^\s*<link rel="icon"[^>]*>\r?\n/gmu, 5, "favicon metadata"],
     [/^\s*<link rel="apple-touch-icon"[^>]*>\r?\n/gmu, 1, "Apple touch icon metadata"],
@@ -34,7 +34,7 @@ function replaceHeadAssetMetadata(html, output) {
 
   const canonicalPattern = /^(\s*<link rel="canonical"[^>]*>)$/mu;
   const isNotFound = output === "404.html";
-  if (isNotFound) {
+  if (isNotFound || noindex) {
     html = replaceExactly(html, /^\s*<link rel="canonical"[^>]*>\r?\n/gmu, "", `${output}: canonical metadata`, 0);
     const noindexPattern = /^(\s*<meta name="robots" content="noindex">)$/mu;
     html = replaceExactly(html, noindexPattern, `$1\n${iconLinks()}`, `${output}: noindex metadata`);
@@ -57,7 +57,7 @@ for (const route of routes) {
   const output = path.join(root, route.output);
   let html = await readFile(output, "utf8");
   html = html.replace(/\r\n?/gu, "\n");
-  html = replaceHeadAssetMetadata(html, route.output);
+  html = replaceHeadAssetMetadata(html, route.output, route.noindex);
   html = replaceExactly(html, /<link rel="stylesheet" href="\/assets\/site\.[a-f0-9]{12}\.css">/u, `<link rel="stylesheet" href="/${cssFile}">`, `${route.output}: shared stylesheet`);
   html = replaceExactly(html, /^\s*<link rel="stylesheet" data-page-style="home"[^>]*>\n?/gmu, "", `${route.output}: home stylesheet`, route.output === "index.html" ? 1 : 0);
   if (route.output === "index.html") {

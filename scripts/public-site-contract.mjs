@@ -1,29 +1,27 @@
 export const prohibitedFormalNames = [
   "FortMilo",
-  "FORTMILO",
-  "Fortmilo Security Observatory",
   "Salesforce Security Observatory"
 ];
 
-export const attributedProductName = "Security Observatory by Fortmilo";
+export const attributedProductName = "Fortmilo Security Observatory";
 
 export const issue32Contract = Object.freeze({
-  homepageTitle: "Security Observatory by Fortmilo | Application &amp; integration governance",
-  homepageDescription: "Govern Salesforce applications, OAuth access, credentials and endpoints with durable review records and traceable read-only evidence in your Salesforce org.",
-  homepageSchemaDescription: "Fortmilo develops Security Observatory to govern Salesforce applications, integrations and access with durable review records and traceable, read-only evidence retained in Salesforce.",
-  homepageHeadline: "See what can reach your Salesforce org — and keep the evidence needed to review it.",
-  homepageSupport: "Security Observatory turns observed application, OAuth, credential and endpoint evidence into durable records with ownership, purpose and review context — and keeps the evidence behind each one.",
+  homepageTitle: "Fortmilo Security Observatory | Salesforce security evidence | FORTMILO",
+  homepageDescription: "Review Salesforce security exposure with traceable evidence across identity, permissions, licences and integrations. Free GitHub source distribution with documented Salesforce deployment is planned; public release is not yet available.",
+  homepageSchemaDescription: "FORTMILO develops Fortmilo Security Observatory to review supported Salesforce security evidence in the subscriber org.",
+  homepageHeadline: "See Salesforce security exposure with evidence you can trace.",
+  homepageSupport: "Fortmilo Security Observatory reviews supported Salesforce security evidence and links findings to clear ownership, context and review.",
   applicationGovernance: "Supported observed applications and integrations can become durable governed records that remain useful across rescans.",
   trustStrip: "No tokens · No session IDs · No secrets · No certificate bodies · No raw IPs",
   securityCenterHeading: "Alongside Salesforce Security Center",
   securityCenterParagraph: "Salesforce Security Center provides native security posture monitoring and security management for Salesforce orgs. Security Observatory is built around a different job: recording the applications, integrations and access that can reach your org, giving them accountable review context and keeping the evidence behind each entry. It is designed to complement Salesforce's native security capabilities, not replace them.",
-  overviewTitle: "Security Observatory overview | Fortmilo",
-  overviewDescription: "Govern observed Salesforce applications and integrations, correlate OAuth access, and review credentials, endpoints and public exposure with traceable evidence.",
+  overviewTitle: "Fortmilo Security Observatory overview | FORTMILO",
+  overviewDescription: "Explore the four review areas, current distribution status and evidence boundaries of Fortmilo Security Observatory for Salesforce.",
   externalConnectionsDescription: "Review governed applications, OAuth access, Named Credentials, External Credentials, Remote Site Settings, CSP Trusted Sites and public Salesforce surfaces.",
-  v1Date: "V1 scope current as of 21 September 2026.",
+  distributionStatus: "Free GitHub source distribution with documented Salesforce deployment is planned. The public source repository and deployment instructions are not yet ready, and no installable release is available.",
   retiredFutureDirection: "Paid extensions for continuous monitoring, longer evidence history and estate-wide governance are under consideration for a later release.",
   packageLicenceBoundary: "Package Licence capacity evidence is available for managed packages that expose a Salesforce PackageLicense record. This is not a complete installed-package inventory.",
-  partnerFooter: "Fortmilo participates in the Salesforce Partner Program. Partner status does not imply Salesforce endorsement, AppExchange listing or completion of Salesforce Security Review. Security Observatory is independently developed and is not endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.",
+  partnerFooter: "FORTMILO participates in the Salesforce Partner Program. Partner status does not imply Salesforce endorsement, AppExchange listing or completion of Salesforce Security Review. Fortmilo Security Observatory is independently developed and is not endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.",
   visibleEmail: "info@fortmilo.co.uk"
 });
 
@@ -192,6 +190,16 @@ export function namingErrors(html, route) {
     if (surfaces.some((surface) => surface.includes(name))) errors.push(`prohibited customer-visible name ${name}`);
   }
 
+  for (const surface of surfaces) {
+    const allowedBrandContext = surface
+      .replaceAll(attributedProductName, "")
+      .replaceAll("Luca Pacini, trading as Fortmilo", "");
+    if (/\bFortmilo\b/u.test(allowedBrandContext)) {
+      errors.push("Fortmilo brand must be styled FORTMILO outside the product name and legal operator attribution");
+      break;
+    }
+  }
+
   return errors;
 }
 
@@ -324,34 +332,28 @@ export function issue32PositioningErrors(html, route) {
   if (route === "index.html") {
     requiredOccurrence(errors, surface, issue32Contract.homepageHeadline, 1, "approved homepage headline");
     requiredOccurrence(errors, surface, issue32Contract.homepageSupport, 1, "approved homepage support copy");
-    requiredOccurrence(errors, surface, issue32Contract.applicationGovernance, 1, "application-governance line");
     requiredOccurrence(errors, surface, issue32Contract.trustStrip, 1, "homepage trust strip");
-    for (const cta of ["Explore Security Observatory", "Request access when available"]) {
-      if (!surface.includes(cta)) errors.push(`homepage missing ${cta} CTA`);
+    requiredOccurrence(errors, surface, issue32Contract.distributionStatus, 1, "accurate distribution status");
+    for (const heading of [
+      "Read-only Salesforce security assessment",
+      "Explainable findings with sanitised evidence",
+      "Identity, permissions, licences and integrations"
+    ]) {
+      if (!surface.includes(heading)) errors.push(`homepage missing ${heading} differentiator`);
     }
     requiredOccurrence(errors, surface, issue32Contract.homepageSchemaDescription, 1, "homepage schema description");
-    const homepageHeadings = [
-      "Turn observed evidence into accountable application records",
-      "Review the credentials, endpoints and public surfaces that connect your org",
-      "See OAuth access in the context of the user and the application",
-      issue32Contract.securityCenterHeading,
-      "Review the exposure behind the headline count",
-      "Missing evidence must never become a clean result.",
-      "Why Security Observatory?",
-      "What a Security Observatory scan also reviews",
-      "Continue the Security Observatory review"
-    ];
-    for (const heading of homepageHeadings) {
-      requiredOccurrence(errors, surface, heading, 1, `${heading} heading`);
-    }
-    const headingPositions = homepageHeadings.map((heading) => surface.indexOf(heading));
-    if (!headingPositions.every((position, index) => index === 0 || position > headingPositions[index - 1])) {
-      errors.push("homepage positioning sections are not in the approved order");
-    }
-    if (!surface.includes("Security Benchmark for Salesforce (SBS)")) errors.push("homepage missing first-use SBS expansion");
-    for (const term of ["Named Credentials", "External Credentials", "Remote Site Settings", "CSP Trusted Sites", "CORS allowlist", "Salesforce Sites", "Experience Cloud"]) {
-      if (!surface.includes(term)) errors.push(`homepage missing differentiated integration term ${term}`);
-    }
+    if (!html.includes('src="/assets/security-observatory-overview.webp"')) errors.push("homepage must use the genuine Observatory dashboard screenshot in the hero");
+    if (!html.includes('href="/architecture-security.html"') || !html.includes('href="/security-observatory/evidence.html"')) errors.push("homepage must link directly to Architecture & Security and Evidence & Coverage");
+    const main = /<main\b[^>]*>([\s\S]*?)<\/main>/iu.exec(html)?.[1] || "";
+    const visibleWords = main
+      .replace(/<script\b[\s\S]*?<\/script>/giu, " ")
+      .replace(/<style\b[\s\S]*?<\/style>/giu, " ")
+      .replace(/<[^>]+>/gu, " ")
+      .replace(/&(?:amp|nbsp|ndash|mdash|ldquo|rdquo|rsquo|lsquo|#\d+|#x[\da-f]+);/giu, " ")
+      .trim()
+      .split(/\s+/u)
+      .filter(Boolean).length;
+    if (visibleWords < 300 || visibleWords > 450) errors.push(`homepage main content must contain 300–450 words, found ${visibleWords}`);
     const title = /<title>(.*?)<\/title>/iu.exec(html)?.[1] || "";
     if (title !== issue32Contract.homepageTitle) errors.push("homepage title metadata does not match the approved positioning");
     for (const key of ["description", "og:description"]) {
@@ -361,46 +363,13 @@ export function issue32PositioningErrors(html, route) {
 
   if (route === "security-observatory/index.html") {
     requiredOccurrence(errors, surface, issue32Contract.trustStrip, 1, "Overview trust strip");
-    requiredOccurrence(errors, surface, "V1 limitations", 1, "V1 limitations heading");
-    requiredOccurrence(errors, surface, issue32Contract.v1Date, 1, "dated V1 scope marker");
-    requiredOccurrence(errors, surface, issue32Contract.packageLicenceBoundary, 1, "PackageLicense boundary");
-    for (const value of [
-      "Free V1 is single-org.",
-      "read-only and advisory",
-      "performs no automatic remediation",
-      "does not revoke tokens, remove permissions or alter assessed endpoints or Salesforce security configuration",
-      "1–10 retained completed scans",
-      "Developer Edition 1, Sandbox 3 and Production 3",
-      "OAuth usage rows follow scan-retention cleanup",
-      "1,000 retained records per family",
-      "Package Licences",
-      "Permission Set Licences",
-      "Salesforce User Licences",
-      "External Client App inventory is not included in V1.",
-      "subscriber to complete self-callout setup",
-      "SBS control references remain evidence pointers",
-      "The asset and governance CSV does not export the complete governance record.",
-      "Unavailable or incomplete evidence is not presented as zero."
-    ]) {
-      if (!surface.includes(value)) errors.push(`Overview missing ${value}`);
+    requiredOccurrence(errors, surface, "Four areas of review", 1, "four-area overview heading");
+    requiredOccurrence(errors, surface, issue32Contract.distributionStatus, 1, "accurate distribution status");
+    for (const anchor of ["#findings", "#connections", "#identity-access", "#entitlements-assets"]) {
+      if (!html.includes(`id="${anchor.slice(1)}"`)) errors.push(`Overview missing ${anchor} capability section`);
     }
-    if (!surface.includes("Request access when available")) errors.push("Overview missing request-access CTA");
-    const overviewHeadings = [
-      "Move from observed evidence to accountable review context",
-      "Review the outbound integration surface",
-      "See authorisation evidence with the user and application",
-      "Review Salesforce Sites and Experience Cloud surfaces",
-      "What a Security Benchmark for Salesforce control reference means",
-      "Missing evidence must never become a clean result.",
-      "Five focused review areas",
-      "Identity, privileged access and entitlement evidence",
-      "V1 limitations",
-      "Continue the product review"
-    ];
-    const overviewPositions = overviewHeadings.map((heading) => surface.indexOf(heading));
-    if (overviewPositions.some((position) => position < 0) || !overviewPositions.every((position, index) => index === 0 || position > overviewPositions[index - 1])) {
-      errors.push("Overview sections are not complete and in the approved order");
-    }
+    if (!html.includes('href="/security-observatory/evidence.html"')) errors.push("Overview must link to Evidence & Coverage");
+    if (!html.includes('href="/architecture-security.html"')) errors.push("Overview must link to Architecture & Security");
     const title = /<title>(.*?)<\/title>/iu.exec(html)?.[1] || "";
     if (title !== issue32Contract.overviewTitle) errors.push("Overview title metadata does not match the approved positioning");
     for (const key of ["description", "og:description"]) {
@@ -408,23 +377,21 @@ export function issue32PositioningErrors(html, route) {
     }
   }
 
-  if (route === "security-observatory/entitlements-assets.html") {
-    requiredOccurrence(errors, surface, issue32Contract.packageLicenceBoundary, 1, "Entitlements PackageLicense boundary");
-  }
-
-  if (route === "security-observatory/external-connections.html") {
-    for (const term of ["Named Credentials", "External Credentials", "Remote Site Settings", "CSP Trusted Sites", "CORS allowlist", "outbound endpoints", "Salesforce Sites", "Experience Cloud"]) {
-      if (!surface.includes(term)) errors.push(`External Connections missing ${term}`);
-    }
-    for (const key of ["description", "og:description"]) {
-      if (metadataContent(html, key) !== issue32Contract.externalConnectionsDescription) errors.push(`External Connections ${key} metadata is stale`);
-    }
+  const compatibilityTargets = new Map([
+    ["security-observatory/findings.html", "findings"],
+    ["security-observatory/external-connections.html", "connections"],
+    ["security-observatory/identity-access.html", "identity-access"],
+    ["security-observatory/entitlements-assets.html", "entitlements-assets"]
+  ]);
+  if (compatibilityTargets.has(route)) {
+    requiredOccurrence(errors, surface, "This guide is now part of the product overview.", 1, "compatibility notice");
+    if (!html.includes(`href="/security-observatory/#${compatibilityTargets.get(route)}"`)) errors.push("compatibility page must link to its overview section");
   }
 
   if (["security-observatory/index.html", "security-observatory/evidence.html"].includes(route)) {
     for (const boundary of [
       "not a Salesforce product",
-      "a Fortmilo benchmark",
+      "a benchmark by FORTMILO",
       "not endorsed or supported by Salesforce",
       "version-bound",
       "Manual Required",
