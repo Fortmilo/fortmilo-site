@@ -181,11 +181,11 @@ for (const asset of documentAssets) {
 }
 
 const home = await readFile(path.join(root, "index.html"), "utf8");
-for (const value of ["Fortmilo Security Observatory", "It wasn't hacked. It was authorised.", "Recent Salesforce data theft campaigns abused connected apps and compromised OAuth tokens.", "Free to use", "Open-source release planned", "Installation not yet available"]) {
+for (const value of ["Fortmilo Security Observatory", "It wasn't hacked. It was authorised.", "Recent Salesforce data theft campaigns abused connected apps and compromised OAuth tokens.", "Free to use", "Free source code is available on GitHub", "production readiness is not yet established"]) {
   if (!home.toLowerCase().includes(value.toLowerCase())) errors.push(`index.html: missing distribution message ${value}`);
 }
 const overview = await readFile(path.join(root, "security-observatory/index.html"), "utf8");
-for (const value of ["Four areas of review", "Free GitHub source", "no installable release is available"]) {
+for (const value of ["Four areas of review", "Free public source is available on GitHub", "Clean-org installation has not yet been validated", "No one-click package is currently offered"]) {
   if (!overview.includes(value)) errors.push(`security-observatory/index.html: missing ${value}`);
 }
 const evidence = await readFile(path.join(root, "security-observatory/evidence.html"), "utf8");
