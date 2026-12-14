@@ -28,8 +28,8 @@ export const issue32Contract = Object.freeze({
   overviewTitle: "Fortmilo Security Observatory overview | FORTMILO",
   overviewDescription: "Explore the four review areas, current distribution status and evidence boundaries of Fortmilo Security Observatory for Salesforce.",
   externalConnectionsDescription: "Review governed applications, OAuth access, Named Credentials, External Credentials, Remote Site Settings, CSP Trusted Sites and public Salesforce surfaces.",
-  distributionStatus: "Free GitHub source distribution with documented Salesforce deployment is planned. The public source repository and deployment instructions are not yet ready, and no installable release is available.",
-  homepageAvailabilityStatus: "Open-source release planned. Installation not yet available.",
+  distributionStatus: "Free public source is available on GitHub. Deploy via Salesforce CLI to a sandbox or Developer Edition org. Clean-org installation has not yet been validated for this source snapshot; production readiness is not established. No one-click package is currently offered.",
+  homepageAvailabilityStatus: "Free source code is available on GitHub. Start in a Salesforce test org; production readiness is not yet established.",
   retiredFutureDirection: "Paid extensions for continuous monitoring, longer evidence history and estate-wide governance are under consideration for a later release.",
   packageLicenceBoundary: "Package Licence capacity evidence is available for managed packages that expose a Salesforce PackageLicense record. This is not a complete installed-package inventory.",
   homepageDisclaimer: "Security Observatory is independently developed and not affiliated with or endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.",
@@ -353,6 +353,7 @@ export function issue32PositioningErrors(html, route) {
       if (!surface.includes(copy)) errors.push("homepage missing approved copy: " + copy);
     }
     if (!surface.includes(issue32Contract.homepageAvailabilityStatus)) errors.push("homepage availability statement is missing");
+    if (!html.includes('href="/security-observatory/#get-started"')) errors.push("homepage download and installation link is missing");
     if ([...html.matchAll(/<section\b/giu)].length !== 4) errors.push("homepage must contain exactly four main content blocks");
     if (/<h2\b/iu.test(html)) errors.push("homepage must not contain H2 headings");
     requiredOccurrence(errors, surface, issue32Contract.homepageSchemaDescription, 1, "homepage schema description");
@@ -369,6 +370,9 @@ export function issue32PositioningErrors(html, route) {
     requiredOccurrence(errors, surface, issue32Contract.trustStrip, 1, "Overview trust strip");
     requiredOccurrence(errors, surface, "Four areas of review", 1, "four-area overview heading");
     requiredOccurrence(errors, surface, issue32Contract.distributionStatus, 1, "accurate distribution status");
+    for (const url of ["https://github.com/Fortmilo/security-observatory","https://github.com/Fortmilo/security-observatory/archive/refs/heads/main.zip","https://github.com/Fortmilo/security-observatory/blob/main/QUICKSTART.md"]) {
+      if (!html.includes(`href="${url}"`)) errors.push("Overview missing public source or installation link: " + url);
+    }
     for (const anchor of ["#findings", "#connections", "#identity-access", "#entitlements-assets"]) {
       if (!html.includes(`id="${anchor.slice(1)}"`)) errors.push(`Overview missing ${anchor} capability section`);
     }
